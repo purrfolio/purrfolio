@@ -47,7 +47,8 @@ input:focus,select:focus{border-color:var(--ac)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px}
 .t{position:relative;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:4px;text-align:center;font-size:12px;cursor:pointer;box-shadow:var(--sh)}
 .t img{width:100%;border-radius:8px;display:block;aspect-ratio:5/7;object-fit:cover;background:var(--bd)}
-.t.no img{opacity:.35;filter:grayscale(1)}
+.t.no{border-style:dashed}.t.no img{opacity:.85;filter:grayscale(.65) brightness(.97)}
+.t.no::after{content:"+";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:12px;background:var(--cd);color:var(--ac);font-weight:800;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);box-shadow:var(--sh);pointer-events:none}
 .t .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
 .t .pp{margin-top:3px;background:var(--bg);border-radius:10px;padding:2px;font-weight:800;font-size:13px}
 .qb{display:flex;justify-content:center;gap:6px;margin-top:4px}.qb a{width:30px;height:26px;border-radius:9px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);text-decoration:none;display:flex;align-items:center;justify-content:center}.qb button{width:30px;height:26px;border-radius:9px;border:1px solid var(--bd);background:var(--cd);cursor:pointer}
@@ -68,7 +69,7 @@ summary{cursor:pointer;color:var(--mu);font-weight:700}
 #cele i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:cf 2.8s linear infinite}
 @keyframes cf{to{transform:translateY(115vh) rotate(720deg)}}@keyframes pop{from{transform:scale(.6);opacity:0}}
 .ph{aspect-ratio:5/7;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font-weight:800;font-size:12px;background:linear-gradient(135deg,#ffd1e3,#e5d4ff);color:#4a2b3d}
-.t.no .ph{opacity:.45}.mc .ph{width:100%}
+.t.no .ph{opacity:.8}.mc .ph{width:100%}
 .lph{height:54px;border-radius:14px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:1px;background:linear-gradient(135deg,#ffd1e3,#e5d4ff);color:#4a2b3d}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 20px));display:flex;gap:4px;background:var(--cd);border:1px solid var(--bd);border-radius:28px;padding:6px;box-shadow:0 10px 30px rgba(255,111,165,.28);z-index:20}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:0;background:transparent;color:var(--mu);border-radius:22px;font-size:11px;font-weight:800;cursor:pointer}
