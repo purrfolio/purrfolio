@@ -62,11 +62,23 @@ input:focus,select:focus{border-color:var(--ac)}
 .gd{position:absolute;top:7%;height:86%;aspect-ratio:5/7;left:50%;transform:translateX(-50%);border:3px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 0 0 999px rgba(74,43,61,.45);pointer-events:none}
 summary{cursor:pointer;color:var(--mu);font-weight:700}
 .hide{display:none}
+.wr{display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+.hb{border:0;background:none;font-size:20px;line-height:1;color:var(--mu);cursor:pointer;padding:2px 4px}.hb.on{color:var(--ac)}
+#wsheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end}
+.ws-b{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.ws{position:relative;width:100%;max-width:560px;margin:0 auto;background:var(--cd);border-radius:26px 26px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 18px);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.ws h3{margin:0 0 2px;font-size:22px}.ws select{margin:6px 0}
+.wh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.wl{display:flex;align-items:center;gap:12px;cursor:pointer}.wl .i{flex:1;min-width:0}
+.wth{display:flex;min-width:46px}.wth img{width:42px;aspect-ratio:5/7;object-fit:cover;border-radius:6px;margin-left:-16px;border:2px solid var(--cd);background:var(--bd)}.wth img:first-child{margin-left:0}
 .seg{display:flex;gap:6px;background:var(--cd);border:1px solid var(--bd);border-radius:999px;padding:4px;margin-bottom:10px}
 .seg button{flex:1;border:0;background:transparent;color:var(--mu);font:inherit;font-weight:800;padding:9px;border-radius:999px;cursor:pointer}
 .seg button.on{background:var(--g);color:#fff}
-.secH{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;scroll-margin-top:150px}
-.secH h2{margin:0}.secH .yr{color:var(--mu);font-size:13px;white-space:nowrap}.secH::after{content:"";flex:1;border-top:2px dashed var(--bd)}
+.secH{cursor:pointer;display:flex;align-items:center;gap:10px;margin:22px 0 10px;scroll-margin-top:150px}
+.secH h2{margin:0}.secH .yr{color:var(--mu);font-size:13px;white-space:nowrap}.secH .ln{flex:1;border-top:2px dashed var(--bd);min-width:10px}
+.secH .cnt{font-size:12px;font-weight:800;background:var(--cd);border:1px solid var(--bd);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.secH .chev{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--cd);display:flex;align-items:center;justify-content:center;color:var(--mu);transition:transform .2s;flex:none}
+.secH.shut .chev{transform:rotate(-90deg)}
 .ph{flex-direction:column;gap:6px}
 .phb{border:0;border-radius:999px;background:rgba(255,255,255,.9);color:#4a2b3d;font:inherit;font-size:11px;font-weight:800;padding:4px 9px;cursor:pointer}
 .lph{position:relative}.lph .phb{position:absolute;right:6px;bottom:6px;padding:2px 8px}
@@ -113,7 +125,7 @@ nav button.on{background:var(--g);color:#fff}
 <main>
 <h1>Purrfolio</h1>
 <div id="tot"><div class="l">Valeur de ma collection · tendance Cardmarket</div><b id="totv">0,00 €</b><span id="delta"></span></div>
-<nav><button data-v="d" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button data-v="p"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="17" rx="2"/><path d="M8 6l9 1.6a1.5 1.5 0 0 1 1.3 1.7L17 19"/></svg>Portfolio</button><button data-v="a"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>Scanner</button><button data-v="s"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Catalogue</button></nav>
+<nav><button data-v="d" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button data-v="p"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="17" rx="2"/><path d="M8 6l9 1.6a1.5 1.5 0 0 1 1.3 1.7L17 19"/></svg>Portfolio</button><button data-v="a"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>Scanner</button><button data-v="s"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Catalogue</button><button data-v="w"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.4 5.3 5.3 0 0 1 21.3 12c-2.3 4.4-9.3 9-9.3 9z"/></svg>Souhaits</button></nav>
 <button id="up" aria-label="Retour en haut">↑</button>
 <div id="msg" class="mu"></div>
 <div id="app"></div>
@@ -126,16 +138,19 @@ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>n==null?"—":n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 const PKRE=/^(?:[A-Z]\d+[a-z]?|P-[A-Z])$/,notPk=s=>!PKRE.test(s.id),notPkS=x=>x.id!=="tcgp"&&!/pocket/i.test(x.name||""),pkCard=c=>!PKRE.test(c.id.slice(0,c.id.lastIndexOf("-")));
-let own=ld("own",{}),price=ld("price",{}),sets=ld("sets",[]).filter(notPk),view="d",cur=null,filt="all",busy=false,series=ld("series",[]).filter(notPkS),serieF="all",catTab="main",rar=ld("rar",{}),rd=ld("rd",{}),sortS="new",rf="all",custom={},pSort="hi",pRar="all",dsub="",allRev=false,sc="num",stream=null,bk=ld("bk",0);
+let own=ld("own",{}),price=ld("price",{}),sets=ld("sets",[]).filter(notPk),view="d",cur=null,filt="all",busy=false,series=ld("series",[]).filter(notPkS),serieF="all",catTab="main",wish=ld("wish",{lists:[]}),wopen=null,wcards={},colSec=ld("colSec",{}),rar=ld("rar",{}),rd=ld("rd",{}),sortS="new",rf="all",custom={},pSort="hi",pRar="all",dsub="",allRev=false,sc="num",stream=null,bk=ld("bk",0);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const dump=()=>JSON.stringify({v:1,at:new Date().toISOString(),own,imgs:custom},null,1);
-const mergeIn=t=>{const D=JSON.parse(t),o=D.own||{};let n=0;if(D.imgs)for(const k in D.imgs)if(!custom[k]){custom[k]=D.imgs[k];idbSet(k,D.imgs[k]);n++}for(const k in o){if(!own[k]){own[k]=o[k];n++}else if(o[k].q>own[k].q){own[k].q=o[k].q;n++}}save();return n};
+const dump=()=>JSON.stringify({v:1,at:new Date().toISOString(),own,imgs:custom,wish},null,1);
+const mergeIn=t=>{const D=JSON.parse(t),o=D.own||{};let n=0;if(D.imgs)for(const k in D.imgs)if(!custom[k]){custom[k]=D.imgs[k];idbSet(k,D.imgs[k]);n++}for(const k in o){if(!own[k]){own[k]=o[k];n++}else if(o[k].q>own[k].q){own[k].q=o[k].q;n++}}if(D.wish&&D.wish.lists)for(const W of D.wish.lists){let t=wish.lists.find(x=>x.id===W.id||x.name.toLowerCase()===W.name.toLowerCase());if(!t){t={id:W.id,name:W.name,cards:{}};wish.lists.push(t)}for(const k in W.cards)if(!t.cards[k]){t.cards[k]=W.cards[k];n++}}
+  saveW();save();return n};
 const marked=()=>{bk=Date.now();sv("bk",bk)};
 const say=t=>{$("#msg").textContent=t||"";const e=$("#cst");if(e)e.textContent=t||""};
 const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open("pikadex",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko()});
 const idbSet=async(k,v)=>{try{const d=await idb();d.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}};
 const idbGet=k=>idb().then(d=>new Promise(ok=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})).catch(()=>null);
 const save=()=>{sv("own",own);idbSet("own",own)};
+const saveW=()=>{sv("wish",wish);idbSet("wish",wish)};
+const inWish=id=>wish.lists.some(l=>l.cards[id]);
 function eff(id){const c=own[id];return c&&c.pm!=null?c.pm:((price[id]&&price[id].p)||0)}
 const total=()=>Object.entries(own).reduce((a,[id,c])=>a+c.q*eff(id),0);
 function updTot(){const e=$("#totv");if(e)e.textContent=eur(total())}
@@ -158,12 +173,13 @@ async function fetchPrices(ids,force){
   sv("price",price);sv("rar",rar);busy=false;say("Prix à jour (Cardmarket, prix tendance).");render();
 }
 
-function go(v,c){view=v;cur=c||null;dsub="";if(c){filt="all";rf="all";sc="num"}document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));render();scrollTo(0,0)}
+function go(v,c){view=v;cur=c||null;dsub="";if(v==="w")wopen=null;if(c){filt="all";rf="all";sc="num"}document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));render();scrollTo(0,0)}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 function render(){
   if(!$("#scanov"))stopCam();updTot();
   if(view==="a")return renderScan();
+  if(view==="w")return renderW();
   if(view==="d")return dsub==="cards"?renderAll():dsub==="done"?renderDone():renderD();
   if(view==="p")return renderP();
   if(cur)return renderSet();
@@ -222,6 +238,42 @@ function renderDone(){
   document.querySelectorAll(".set").forEach(e=>e.onclick=()=>go("s",e.dataset.id));
   $("#bk").onclick=()=>{dsub="";render();scrollTo(0,0)};
 }
+function refreshHearts(){document.querySelectorAll("[data-w]").forEach(b=>{const on=inWish(b.dataset.w);b.textContent=on?"♥":"♡";b.classList.toggle("on",on)})}
+function openWish(id){
+  const c=wcards[id];if(!c||$("#wsheet"))return;
+  const o=document.createElement("div");o.id="wsheet";
+  o.innerHTML=`<div class="ws-b"></div><div class="ws"><h3>${esc(c.name)}</h3><p class="mu" style="margin:0 0 14px">${esc(c.set)} · n°${esc(c.n)}</p><label class="mu">Liste de souhaits</label><select id="wsl">${wish.lists.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}${l.cards[id]?" ♥":""}</option>`).join("")}<option value="__new">+ Nouvelle liste…</option></select><input id="wsn" class="hide" placeholder="Nom de la nouvelle liste" style="margin-top:8px"><div class="tb"><button class="b" id="wsc">Annuler</button><button class="b p" id="wsa">Ajouter</button></div></div>`;
+  document.body.append(o);
+  const sel=$("#wsl"),inp=$("#wsn"),btn=$("#wsa");
+  sel.value=wish.lists.some(l=>l.id===wish.last)?wish.last:(wish.lists[0]?wish.lists[0].id:"__new");
+  if(!wish.lists.length)inp.value="Wishlist";
+  const upd=()=>{const nw=sel.value==="__new";inp.classList.toggle("hide",!nw);const l=wish.lists.find(x=>x.id===sel.value);btn.textContent=l&&l.cards[id]?"Retirer de la liste":"Ajouter"};
+  sel.onchange=upd;upd();
+  const close=()=>o.remove();$("#wsc").onclick=close;o.querySelector(".ws-b").onclick=close;
+  btn.onclick=()=>{let l;
+    if(sel.value==="__new"){l={id:Date.now().toString(36),name:inp.value.trim()||("Liste "+(wish.lists.length+1)),cards:{}};wish.lists.push(l)}else l=wish.lists.find(x=>x.id===sel.value);
+    if(!l)return;
+    if(l.cards[id]){delete l.cards[id];say("Retiré de « "+l.name+" »")}else{l.cards[id]={id,name:c.name,n:c.n,img:c.img,set:c.set};say("Ajouté à « "+l.name+" » ♥")}
+    wish.last=l.id;saveW();close();refreshHearts()}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-w]");if(!b)return;e.stopPropagation();e.preventDefault();openWish(b.dataset.w)},true);
+function renderW(){
+  const lists=wish.lists;
+  if(wopen){const l=lists.find(x=>x.id===wopen);if(l)return renderWL(l);wopen=null}
+  $("#app").innerHTML=`<div class="wh"><h2 style="margin:6px 0;font-size:24px">Souhaits</h2><button class="b p" id="wn">+ Nouvelle liste</button></div>${lists.length?lists.map(l=>{const ids=Object.keys(l.cards),tot=ids.reduce((a,k)=>a+((price[k]&&price[k].p)||0),0);
+    return `<div class="box wl" data-l="${esc(l.id)}"><div class="wth">${ids.filter(k=>l.cards[k].img).slice(0,4).map(k=>`<img src="${esc(l.cards[k].img)}" alt="">`).join("")}</div><div class="i"><b>${esc(l.name)}</b><br><span class="mu">${ids.length} carte${ids.length>1?"s":""} · ${eur(tot)}</span></div><span class="mu">›</span></div>`}).join(""):`<p class="mu">Aucune liste pour l’instant. Touche le ♡ sur une carte du catalogue pour l’ajouter à une liste de souhaits.</p>`}`;
+  $("#wn").onclick=()=>{const nm=prompt("Nom de la nouvelle liste :","Ma liste");if(!nm||!nm.trim())return;wish.lists.push({id:Date.now().toString(36),name:nm.trim(),cards:{}});saveW();render()};
+  document.querySelectorAll(".wl").forEach(e=>e.onclick=()=>{wopen=e.dataset.l;render();scrollTo(0,0)})}
+function renderWL(l){
+  const ids=Object.keys(l.cards),tot=ids.reduce((a,k)=>a+((price[k]&&price[k].p)||0),0);
+  $("#app").innerHTML=`<button class="b" id="bk">← Souhaits</button><h2 style="margin:14px 0 2px;font-size:22px">${esc(l.name)}</h2><p class="mu" style="margin:0 0 6px">${ids.length} carte${ids.length>1?"s":""} · valeur estimée ${eur(tot)} (tendance Cardmarket)</p><div class="tb"><button class="b" id="wr">Renommer</button><button class="b" id="wd">Supprimer la liste</button></div><div class="grid">${ids.map(k=>{const c=l.cards[k];
+    return `<div class="t" data-id="${esc(k)}"><img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div class="nm">${esc(c.name)}</div><div class="mu" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.set)}</div><div class="pp">${eur(price[k]&&price[k].p)}</div><div class="qb"><button data-wh="${esc(k)}" title="Je l’ai">✓</button><button data-wx="${esc(k)}" title="Retirer">✕</button></div></div>`}).join("")||`<p class="mu">Cette liste est vide.</p>`}</div>`;
+  $("#bk").onclick=()=>{wopen=null;render();scrollTo(0,0)};
+  $("#wr").onclick=()=>{const nm=prompt("Nouveau nom :",l.name);if(!nm||!nm.trim())return;l.name=nm.trim();saveW();render()};
+  $("#wd").onclick=()=>{if(confirm("Supprimer la liste « "+l.name+" » ?")){wish.lists=wish.lists.filter(x=>x!==l);saveW();wopen=null;render()}};
+  document.querySelectorAll("[data-wx]").forEach(b=>b.onclick=()=>{delete l.cards[b.dataset.wx];saveW();render()});
+  document.querySelectorAll("[data-wh]").forEach(b=>b.onclick=()=>{const k=b.dataset.wh,c=l.cards[k],sid=k.slice(0,k.lastIndexOf("-")),was=isDone(sid);
+    own[k]=own[k]||{q:0,name:c.name,set:c.set,sid,n:c.n,img:c.img};own[k].q++;save();delete l.cards[k];saveW();bump(k,1);if(!was&&isDone(sid))celebrate(sid);render()});
+  renderWL.t=renderWL.t||{};const need=ids.filter(k=>!price[k]);if(need.length&&!renderWL.t[l.id]&&!busy){renderWL.t[l.id]=1;fetchPrices(need)}}
 function renderP(){
   const pv=eff,rs=[...new Set(Object.keys(own).map(id=>rar[id]).filter(Boolean))].sort();
   if(!rs.includes(pRar))pRar="all";
@@ -269,7 +321,7 @@ function buildSecs(){
   const ord=x=>x.main?ERA.findIndex(y=>"e:"+y[0]===x.key):BONUS.indexOf(x.label);
   return Object.values(secs).sort((a,b)=>(b.main-a.main)||ord(a)-ord(b))}
 async function renderSets(){
-  $("#app").innerHTML=`<div class="seg"><button data-t="main">Séries principales</button><button data-t="bonus">Séries bonus</button></div><div id="sr" class="chips"></div><div class="tb"><input id="sq" placeholder="Rechercher un set…"><select id="so"><option value="new">Du plus récent au plus ancien</option><option value="old">Du plus ancien au plus récent</option><option value="az">A → Z</option><option value="pr">Ma progression</option></select></div><div id="sl"></div>`;
+  $("#app").innerHTML=`<div class="seg"><button data-t="main">Séries principales</button><button data-t="bonus">Séries bonus</button></div><div id="sr" class="chips"></div><div class="tb"><input id="sq" placeholder="Rechercher un set…"><select id="so"><option value="new">Du plus récent au plus ancien</option><option value="old">Du plus ancien au plus récent</option><option value="az">A → Z</option><option value="pr">Ma progression</option></select><button class="b" id="cl"></button></div><div id="sl"></div>`;
   $("#so").value=sortS;
   document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{catTab=b.dataset.t;draw();scrollTo(0,0)});
   const yrs=x=>{const y=x.map(z=>rd[z.id]).filter(v=>v&&v!=="?").map(v=>+v.slice(0,4));if(!y.length)return"";const lo=Math.min(...y),hi=Math.max(...y);return lo===hi?String(lo):lo+" – "+hi};
@@ -282,8 +334,15 @@ async function renderSets(){
     const secs=buildSecs().filter(x=>x.main===(catTab==="main")).map(x=>({...x,all:x.sets,sets:x.sets.filter(z=>z.name.toLowerCase().includes(q)).sort(cmp)})).filter(x=>x.sets.length);
     $("#sr").innerHTML=secs.length>1?secs.map((x,i)=>`<button class="chip" data-k="${i}">${x.logo?`<img src="${esc(x.logo)}.webp" alt="">`:""}<span>${esc(x.label)}</span></button>`).join(""):"";
     $("#sr").scrollLeft=sx;
-    document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const e=document.getElementById("sec-"+b.dataset.k);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})});
-    $("#sl").innerHTML=secs.map((x,i)=>`<div class="secH" id="sec-${i}"><h2>${esc(x.label)}</h2><span class="yr">${yrs(x.all)}</span></div><div class="sets">${x.sets.map(tile).join("")}</div>`).join("")||`<p class="mu">Aucun set.</p>`;
+    const openSec=h=>{if(!q&&colSec[h.dataset.k]){colSec[h.dataset.k]=false;sv("colSec",colSec);h.classList.remove("shut");h.nextElementSibling.classList.remove("hide")}};
+    document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const e=document.getElementById("sec-"+b.dataset.k);if(e){openSec(e);e.scrollIntoView({behavior:"smooth",block:"start"})}});
+    const shut=x=>!q&&colSec[x.key];
+    $("#sl").innerHTML=secs.map((x,i)=>{const o=x.all.reduce((u,z)=>u+grpOwned(z.id),0),t=x.all.reduce((u,z)=>u+grpTotal(z.id),0);
+      return `<div class="secH${shut(x)?" shut":""}" id="sec-${i}" data-k="${esc(x.key)}"><h2>${esc(x.label)}</h2><span class="yr">${yrs(x.all)}</span><i class="ln"></i><span class="cnt">${o} / ${t}</span><span class="chev">▾</span></div><div class="sets${shut(x)?" hide":""}">${x.sets.map(tile).join("")}</div>`}).join("")||`<p class="mu">Aucun set.</p>`;
+    const anyOpen=secs.some(x=>!colSec[x.key]);$("#cl").textContent=anyOpen?"Tout replier":"Tout déplier";
+    document.querySelectorAll(".secH").forEach(h=>h.onclick=()=>{if(q)return;const k=h.dataset.k;colSec[k]=!colSec[k];sv("colSec",colSec);h.classList.toggle("shut",colSec[k]);h.nextElementSibling.classList.toggle("hide",colSec[k]);
+      $("#cl").textContent=secs.some(x=>!colSec[x.key])?"Tout replier":"Tout déplier"});
+    $("#cl").onclick=()=>{const open=secs.some(x=>!colSec[x.key]);secs.forEach(x=>{colSec[x.key]=open});sv("colSec",colSec);draw()};
     document.querySelectorAll(".set").forEach(e=>e.onclick=()=>{cur=e.dataset.id;filt="all";rf="all";sc="num";render()})};
   $("#sq").oninput=draw;$("#so").onchange=e=>{sortS=e.target.value;draw()};draw();
   if(!renderSets.done){say("Chargement des sets…");try{sets=(await api("/sets")).filter(notPk);sv("sets",sets);renderSets.done=1;say("")}catch(e){say(sets.length?"Hors ligne : sets en cache.":"Impossible de joindre l’API TCGdex.")}draw()}
@@ -307,6 +366,7 @@ async function renderSet(){
   for(const kid of grpIds(id).slice(1)){let k=ld("sd:"+kid,null);
     if(!k){try{const r=await api("/sets/"+kid);k={id:r.id,name:r.name,cards:(r.cards||[]).map(c=>({id:c.id,n:c.localId,name:c.name,img:c.image?c.image+"/low.webp":""}))};sv("sd:"+kid,k)}catch(e){continue}}
     d={...d,cards:d.cards.concat(k.cards)}}
+  d.cards.forEach(c=>{wcards[c.id]={id:c.id,name:c.name,n:c.n,img:c.img,set:d.name}});
   const lab=r=>TAG[norm(r)]?r+" ("+TAG[norm(r)]+")":r;
   const pv=c=>(price[c.id]&&price[c.id].p)||0;
   const draw=()=>{
@@ -324,7 +384,7 @@ async function renderSet(){
     <select id="rf"><option value="all">Toutes raretés</option>${Object.keys(rs).sort().map(r=>`<option value="${esc(r)}">${esc(lab(r))} · ${rs[r]}</option>`).join("")}</select>
     <select id="sc"><option value="num">Tri : numéro</option><option value="hi">Tri : prix ↓</option><option value="lo">Tri : prix ↑</option><option value="rh">Tri : rareté ↓ (plus haute d’abord)</option><option value="rl">Tri : rareté ↑ (plus basse d’abord)</option></select>
     <button class="b p" id="pr">Actualiser prix &amp; raretés</button></div></div>
-    <div class="grid">${list.map(c=>`<div class="t ${own[c.id]?"":"no"}" data-id="${esc(c.id)}">${own[c.id]?`<span class="q">${own[c.id].q}</span><button class="m" data-m="${esc(c.id)}">−</button>`:""}<img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div>${esc(c.n)} ${esc(c.name)}</div><div class="mu">${esc(TAG[norm(rar[c.id]||"")]||"")} ${eur(price[c.id]&&price[c.id].p)}</div></div>`).join("")}</div>`;
+    <div class="grid">${list.map(c=>`<div class="t ${own[c.id]?"":"no"}" data-id="${esc(c.id)}">${own[c.id]?`<span class="q">${own[c.id].q}</span><button class="m" data-m="${esc(c.id)}">−</button>`:""}<img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div>${esc(c.n)} ${esc(c.name)}</div><div class="mu wr"><span>${esc(TAG[norm(rar[c.id]||"")]||"")} ${eur(price[c.id]&&price[c.id].p)}</span><button class="hb${inWish(c.id)?" on":""}" data-w="${esc(c.id)}" aria-label="Liste de souhaits">${inWish(c.id)?"♥":"♡"}</button></div></div>`).join("")}</div>`;
     $("#ft").value=filt;$("#rf").value=rf;$("#sc").value=sc;
     $("#ft").onchange=e=>{filt=e.target.value;draw()};$("#rf").onchange=e=>{rf=e.target.value;draw()};$("#sc").onchange=e=>{sc=e.target.value;draw()};
     $("#bk").onclick=()=>{cur=null;render()};
@@ -574,6 +634,7 @@ cpick.onchange=async()=>{
     document.querySelectorAll('[data-id="'+id+'"] .'+(set?"lph":"ph")).forEach(ph=>{const i=document.createElement("img");i.src=url;i.alt="";i.dataset.s=9;ph.replaceWith(i)});
     say(msg)}catch(e){say("Impossible de lire cette photo.")}};
 fetch("visuels.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.imgs){for(const k in j.imgs)if(!custom[k])custom[k]=j.imgs[k];heal()}}).catch(()=>{});
+if(!wish.lists.length)idbGet("wish").then(w=>{if(w&&w.lists&&w.lists.length){wish=w;sv("wish",wish);if(view==="w")render()}});
 idb().then(d=>{const q=d.transaction("kv").objectStore("kv").openCursor();q.onsuccess=()=>{const c=q.result;if(c){if(/^(img|lg):/.test(c.key))custom[c.key]=c.value;c.continue()}else heal()}}).catch(()=>{});
 addEventListener("scroll",()=>$("#up").classList.toggle("on",scrollY>400),{passive:true});
 $("#up").onclick=()=>scrollTo({top:0,behavior:"smooth"});
