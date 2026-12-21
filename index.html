@@ -62,6 +62,14 @@ input:focus,select:focus{border-color:var(--ac)}
 .gd{position:absolute;top:7%;height:86%;aspect-ratio:5/7;left:50%;transform:translateX(-50%);border:3px solid rgba(255,255,255,.95);border-radius:18px;box-shadow:0 0 0 999px rgba(74,43,61,.45);pointer-events:none}
 summary{cursor:pointer;color:var(--mu);font-weight:700}
 .hide{display:none}
+#isheet{position:fixed;inset:0;z-index:72;display:flex;align-items:flex-end}
+.is{position:relative;width:100%;max-width:560px;margin:0 auto;background:var(--cd);border-radius:26px 26px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom,0px) + 18px);max-height:92dvh;overflow:auto;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.is-x{position:absolute;top:12px;right:12px;z-index:2}
+.is-img{display:flex;justify-content:center;margin:6px 0 12px}.is-img .zm{max-height:52vh;max-width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.is-img .ph{width:60%}.is h3{margin:0 0 6px;font-size:22px;text-align:center}
+.ir{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--bd)}.ir span{color:var(--mu)}.ir b{text-align:right}
+a.big{display:block;text-align:center;text-decoration:none;margin-top:12px}
+.pr .lph{width:72px;height:34px;margin:0;font-size:14px;flex:none;border-radius:10px}.pr .phb{display:none}
 .sh{display:flex;align-items:center;gap:16px;margin-top:8px}
 .ring{position:relative;width:104px;height:104px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:12;stroke-linecap:round}.ring .rt{stroke:var(--bd)}.ring .rp{stroke:url(#rg);transition:stroke-dashoffset .6s}
@@ -140,7 +148,7 @@ nav button.on{background:var(--g);color:#fff}
 <main>
 <h1>Purrfolio</h1>
 <div id="tot"><div class="l">Valeur de ma collection · tendance Cardmarket</div><b id="totv">0,00 €</b><span id="delta"></span></div>
-<nav><button data-v="d" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button data-v="p"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="17" rx="2"/><path d="M8 6l9 1.6a1.5 1.5 0 0 1 1.3 1.7L17 19"/></svg>Portfolio</button><button data-v="a"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>Scanner</button><button data-v="s"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Catalogue</button><button data-v="w"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.4 5.3 5.3 0 0 1 21.3 12c-2.3 4.4-9.3 9-9.3 9z"/></svg>Souhaits</button></nav>
+<nav><button data-v="d" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button data-v="p"><svg viewBox="0 0 24 24"><defs><mask id="pfm"><rect width="24" height="24" fill="#fff" stroke="none"/><rect x="9" y="5" width="6" height="10" rx="1.4" fill="#000" stroke="none"/></mask></defs><g mask="url(#pfm)"><rect x="9" y="5" width="6" height="10" rx="1.4" transform="rotate(-34 12 22)"/><rect x="9" y="5" width="6" height="10" rx="1.4" transform="rotate(34 12 22)"/></g><rect x="9" y="5" width="6" height="10" rx="1.4"/></svg>Portfolio</button><button data-v="a"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></svg>Scanner</button><button data-v="s"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Catalogue</button><button data-v="w"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.4 5.3 5.3 0 0 1 21.3 12c-2.3 4.4-9.3 9-9.3 9z"/></svg>Wishlist</button></nav>
 <button id="up" aria-label="Retour en haut">↑</button>
 <div id="msg" class="mu"></div>
 <div id="app"></div>
@@ -153,13 +161,13 @@ const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur=n=>n==null?"—":n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
 const PKRE=/^(?:[A-Z]\d+[a-z]?|P-[A-Z])$/,notPk=s=>!PKRE.test(s.id),notPkS=x=>x.id!=="tcgp"&&!/pocket/i.test(x.name||""),pkCard=c=>!PKRE.test(c.id.slice(0,c.id.lastIndexOf("-")));
-let own=ld("own",{}),price=ld("price",{}),sets=ld("sets",[]).filter(notPk),view="d",cur=null,filt="all",busy=false,series=ld("series",[]).filter(notPkS),serieF="all",catTab="main",wish=ld("wish",{lists:[]}),wopen=null,wcards={},colSec=ld("colSec",{}),rar=ld("rar",{}),rd=ld("rd",{}),sortS="new",rf="all",custom={},pSort="hi",pRar="all",dsub="",allRev=false,sc="num",stream=null,bk=ld("bk",0);
+let own=ld("own",{}),price=ld("price",{}),sets=ld("sets",[]).filter(notPk),view="d",cur=null,filt="all",busy=false,series=ld("series",[]).filter(notPkS),serieF="all",catTab="main",wish=ld("wish",{lists:[]}),wopen=null,wcards={},allSets=false,colSec=ld("colSec",{}),rar=ld("rar",{}),rd=ld("rd",{}),sortS="new",rf="all",custom={},pSort="hi",pRar="all",dsub="",allRev=false,sc="num",stream=null,bk=ld("bk",0);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const dump=()=>JSON.stringify({v:1,at:new Date().toISOString(),own,imgs:custom,wish},null,1);
 const mergeIn=t=>{const D=JSON.parse(t),o=D.own||{};let n=0;if(D.imgs)for(const k in D.imgs)if(!custom[k]){custom[k]=D.imgs[k];idbSet(k,D.imgs[k]);n++}for(const k in o){if(!own[k]){own[k]=o[k];n++}else if(o[k].q>own[k].q){own[k].q=o[k].q;n++}}if(D.wish&&D.wish.lists)for(const W of D.wish.lists){let t=wish.lists.find(x=>x.id===W.id||x.name.toLowerCase()===W.name.toLowerCase());if(!t){t={id:W.id,name:W.name,cards:{}};wish.lists.push(t)}for(const k in W.cards)if(!t.cards[k]){t.cards[k]=W.cards[k];n++}}
   saveW();save();return n};
 const marked=()=>{bk=Date.now();sv("bk",bk)};
-const say=t=>{$("#msg").textContent=t||"";const e=$("#cst");if(e)e.textContent=t||""};
+let sayT;const say=t=>{const m=$("#msg");m.textContent=t||"";clearTimeout(sayT);if(t)sayT=setTimeout(()=>{m.textContent=""},2000);const e=$("#cst");if(e)e.textContent=t||""};
 const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open("pikadex",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko()});
 const idbSet=async(k,v)=>{try{const d=await idb();d.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}};
 const idbGet=k=>idb().then(d=>new Promise(ok=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})).catch(()=>null);
@@ -177,15 +185,16 @@ function bump(id,sg){const p=own[id]&&own[id].pm!=null?own[id].pm:(price[id]&&pr
 async function api(p){const r=await fetch(API+p);if(!r.ok)throw new Error(r.status);return r.json()}
 async function pool(ids,fn,n=6,prog){let i=0,d=0;await Promise.all(Array.from({length:n},async()=>{while(i<ids.length){const id=ids[i++];try{await fn(id)}catch(e){}prog&&prog(++d,ids.length)}}))}
 async function loadPrice(id,force){
-  const c=price[id];if(!force&&c&&Date.now()-c.t<DAY&&rar[id])return;
+  const c=price[id];if(!force&&c&&Date.now()-c.t<DAY&&rar[id]&&c.cm!==undefined)return;
   const d=await api("/cards/"+id),m=d.pricing&&d.pricing.cardmarket;
   let p=null;if(m)p=m.trend??m.avg??m.low??m["trend-holo"]??m["avg-holo"]??m["low-holo"]??null;
-  price[id]={p,t:Date.now()};rar[id]=d.rarity||"Inconnue";
+  const vd=(d.variants_detailed||[]).find(v=>v.thirdParty&&v.thirdParty.cardmarket);
+  price[id]={p,t:Date.now(),cm:vd?vd.thirdParty.cardmarket:null};rar[id]=d.rarity||"Inconnue";
 }
-async function fetchPrices(ids,force){
+async function fetchPrices(ids,force,quiet){
   if(busy)return;busy=true;
-  await pool(ids,id=>loadPrice(id,force),6,(d,t)=>say("Prix et raretés : "+d+" / "+t));
-  sv("price",price);sv("rar",rar);busy=false;say("Prix à jour (Cardmarket, prix tendance).");render();
+  await pool(ids,id=>loadPrice(id,force),6,quiet?null:(d,t)=>say("Prix et raretés : "+d+" / "+t));
+  sv("price",price);sv("rar",rar);busy=false;if(!quiet)say("Prix à jour (Cardmarket, prix tendance).");render();
 }
 
 let navI=0;
@@ -232,22 +241,23 @@ const labR=r=>TAG[norm(r)]?r+" ("+TAG[norm(r)]+")":r;
 function renderD(){
   const L=Object.entries(own),n=L.reduce((a,[,c])=>a+c.q,0),ss={},pv=eff;
   L.forEach(([id,c])=>{const g=pid(c.sid);(ss[g]=ss[g]||{n:c.set,o:0}).o++});
-  const ids=Object.keys(ss),top=[...L].sort((a,b)=>pv(b[0])-pv(a[0])).slice(0,8);
+  const ids=Object.keys(ss),recent=[...L].reverse().slice(0,8);
   const rows=ids.map(id=>{const sb=sets.find(x=>x.id===id);return{id,n:sb?sb.name:ss[id].n,o:ss[id].o,t:grpTotal(id),logo:sb&&sb.logo}}).sort((a,b)=>(b.t?b.o/b.t:0)-(a.t?a.o/a.t:0));
   $("#app").innerHTML=`<div class="st"><div class="lk" data-go="cards"><b>${n}</b><span>cartes</span></div><div><b>${rows.filter(r=>!(r.t&&r.o>=r.t)).length}</b><span>sets en cours</span></div><div class="lk" data-go="done"><b>${rows.filter(r=>r.t&&r.o>=r.t).length}</b><span>complétés ✨</span></div></div>
-  ${top.length&&pv(top[0][0])?`<h2>Mes cartes les plus chères</h2><div class="hs">${top.map(([id,c])=>`<div class="mc" data-id="${esc(id)}"><img src="${esc(c.img)}" alt="${esc(c.name)}"><b>${eur(pv(id))}</b></div>`).join("")}</div>`:""}
-  <h2>Progression par set</h2>${rows.length?rows.map(r=>`<div class="box pr" data-id="${esc(r.id)}">${r.logo?`<img src="${esc(r.logo)}.webp" alt="">`:""}<div class="i"><b>${esc(r.n)}</b><div class="bar"><i style="width:${r.t?Math.min(100,r.o/r.t*100):0}%"></i></div>${r.t&&r.o>=r.t?`<div class="ok">✨ Série complétée !</div>`:""}</div><span class="mu">${r.o} / ${r.t||"?"}</span></div>`).join(""):`<p class="mu">Rien pour l’instant : scanne une carte ou parcours le catalogue pour commencer ✨</p>`}
+  ${recent.length?`<h2>Récemment ajoutées</h2><div class="hs">${recent.map(([id,c])=>`<div class="mc" data-info="1" data-id="${esc(id)}"><img src="${esc(c.img)}" alt="${esc(c.name)}"><b>${eur(pv(id))}</b></div>`).join("")}</div>`:""}
+  <div class="wh"><h2 style="margin:20px 0 10px">Progression par set</h2>${rows.length>5?`<button class="b" id="vm">${allSets?"Voir moins":"Voir plus"}</button>`:""}</div>${rows.length?rows.slice(0,allSets?rows.length:5).map(r=>`<div class="box pr" data-id="${esc(r.id)}">${r.logo?`<img src="${esc(r.logo)}.webp" alt="">`:`<div class="lph" data-fill="${esc(r.id)}">${esc(ini(r.n))}</div>`}<div class="i"><b>${esc(r.n)}</b><div class="bar"><i style="width:${r.t?Math.min(100,r.o/r.t*100):0}%"></i></div>${r.t&&r.o>=r.t?`<div class="ok">✨ Série complétée !</div>`:""}</div><span class="mu">${r.o} / ${r.t||"?"}</span></div>`).join(""):`<p class="mu">Rien pour l’instant : scanne une carte ou parcours le catalogue pour commencer ✨</p>`}
   <div class="tb"><button class="b p" id="rp">Actualiser les prix</button></div>
   `;
   document.querySelectorAll(".pr").forEach(e=>e.onclick=()=>go("s",e.dataset.id));
   document.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>navTo(()=>{dsub=e.dataset.go}));
   $("#rp").onclick=()=>fetchPrices(L.map(x=>x[0]),true);
+  const vm=$("#vm");if(vm)vm.onclick=()=>{allSets=!allSets;renderD()};
 }
 function renderM(){
   const nC=Object.values(own).reduce((a,c)=>a+c.q,0),nL=wish.lists.length,nI=Object.keys(custom).length,pl=(n,w)=>n+" "+w+(n>1?"s":"");
   $("#app").innerHTML=`<h2 style="margin:6px 0 8px;font-size:24px">Mes données</h2>
-  <p class="mu" style="margin:0 0 12px">Tout est enregistré automatiquement sur cet appareil : ${pl(nC,"carte")}, ${nL} liste${nL>1?"s":""} de souhaits, ${nI} visuel${nI>1?"s":""} ajouté${nI>1?"s":""}.</p>
-  <div class="box"><b>Sauvegarder ma collection</b><p class="mu" style="margin:4px 0 8px">Cartes, prix perso, listes de souhaits et visuels. Utile pour changer de téléphone ou d’adresse.</p><div class="tb"><button class="b p" id="ex">Sauvegarder (fichier)</button><button class="b" id="cp">Copier la sauvegarde</button></div></div>
+  <p class="mu" style="margin:0 0 12px">Tout est enregistré automatiquement sur cet appareil : ${pl(nC,"carte")}, ${nL} wishlist${nL>1?"s":""}, ${nI} visuel${nI>1?"s":""} ajouté${nI>1?"s":""}.</p>
+  <div class="box"><b>Sauvegarder ma collection</b><p class="mu" style="margin:4px 0 8px">Cartes, prix perso, wishlists et visuels. Utile pour changer de téléphone ou d’adresse.</p><div class="tb"><button class="b p" id="ex">Sauvegarder (fichier)</button><button class="b" id="cp">Copier la sauvegarde</button></div></div>
   <div class="box"><b>Restaurer une sauvegarde</b><p class="mu" style="margin:4px 0 8px">Les cartes sont ajoutées à celles que tu as déjà : rien n’est écrasé.</p><div class="tb"><button class="b" id="im">Importer (fichier)</button><button class="b" id="pa">Importer (coller)</button><input type="file" id="imf" class="hide" accept=".json"></div></div>
   <div class="box"><b>Visuels pour partage</b><p class="mu" style="margin:4px 0 8px">Tes visuels ajoutés à la main. Dépose-les dans ton dépôt GitHub sous le nom <i>visuels.json</i> pour que tout le monde les voie.</p><div class="tb"><button class="b" id="evf">Visuels (fichier)</button><button class="b" id="evc">Visuels (copier)</button></div></div>`;
   $("#ex").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([dump()],{type:"application/json"}));a.download="purrfolio.json";a.click();marked();say("Sauvegarde téléchargée ✓")};
@@ -263,7 +273,7 @@ function renderM(){
 function renderAll(){
   let L=Object.entries(own);if(allRev)L=L.reverse();
   const n=L.reduce((a,[,c])=>a+c.q,0);
-  $("#app").innerHTML=`<button class="b" id="bk">← Accueil</button><h2 style="margin-top:14px">Toutes mes cartes · ${n}</h2><p class="mu">${allRev?"Les plus récentes d’abord":"Dans l’ordre où tu les as ajoutées"}, toutes séries confondues.</p><div class="tb"><button class="b" id="rv">⇅ Inverser l’ordre</button></div><div class="grid">${L.map(([id,c])=>`<div class="t" data-id="${esc(id)}"><span class="q">×${c.q}</span><img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div class="nm">${esc(c.name)}</div><div class="mu" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.set)}</div><div class="pp">${eur(eff(id)*c.q)}</div></div>`).join("")||`<p class="mu">Aucune carte pour l’instant.</p>`}</div>`;
+  $("#app").innerHTML=`<button class="b" id="bk">← Accueil</button><h2 style="margin-top:14px">Toutes mes cartes · ${n}</h2><p class="mu">${allRev?"Les plus récentes d’abord":"Dans l’ordre où tu les as ajoutées"}, toutes séries confondues.</p><div class="tb"><button class="b" id="rv">⇅ Inverser l’ordre</button></div><div class="grid">${L.map(([id,c])=>`<div class="t" data-info="1" data-id="${esc(id)}"><span class="q">×${c.q}</span><img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div class="nm">${esc(c.name)}</div><div class="mu" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.set)}</div><div class="pp">${eur(eff(id)*c.q)}</div></div>`).join("")||`<p class="mu">Aucune carte pour l’instant.</p>`}</div>`;
   $("#bk").onclick=()=>back(()=>{dsub=""});
   $("#rv").onclick=()=>{allRev=!allRev;render()};
 }
@@ -278,7 +288,7 @@ function refreshHearts(){document.querySelectorAll("[data-w]").forEach(b=>{const
 function openWish(id){
   const c=wcards[id];if(!c||$("#wsheet"))return;
   const o=document.createElement("div");o.id="wsheet";
-  o.innerHTML=`<div class="ws-b"></div><div class="ws"><h3>${esc(c.name)}</h3><p class="mu" style="margin:0 0 14px">${esc(c.set)} · n°${esc(c.n)}</p><label class="mu">Liste de souhaits</label><select id="wsl">${wish.lists.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}${l.cards[id]?" ♥":""}</option>`).join("")}<option value="__new">+ Nouvelle liste…</option></select><input id="wsn" class="hide" placeholder="Nom de la nouvelle liste" style="margin-top:8px"><div class="tb"><button class="b" id="wsc">Annuler</button><button class="b p" id="wsa">Ajouter</button></div></div>`;
+  o.innerHTML=`<div class="ws-b"></div><div class="ws"><h3>${esc(c.name)}</h3><p class="mu" style="margin:0 0 14px">${esc(c.set)} · n°${esc(c.n)}</p><label class="mu">Wishlist</label><select id="wsl">${wish.lists.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}${l.cards[id]?" ♥":""}</option>`).join("")}<option value="__new">+ Nouvelle liste…</option></select><input id="wsn" class="hide" placeholder="Nom de la nouvelle liste" style="margin-top:8px"><div class="tb"><button class="b" id="wsc">Annuler</button><button class="b p" id="wsa">Ajouter</button></div></div>`;
   document.body.append(o);
   const sel=$("#wsl"),inp=$("#wsn"),btn=$("#wsa");
   sel.value=wish.lists.some(l=>l.id===wish.last)?wish.last:(wish.lists[0]?wish.lists[0].id:"__new");
@@ -295,13 +305,13 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 function renderW(){
   const lists=wish.lists;
   if(wopen){const l=lists.find(x=>x.id===wopen);if(l)return renderWL(l);wopen=null}
-  $("#app").innerHTML=`<div class="wh"><h2 style="margin:6px 0;font-size:24px">Souhaits</h2><button class="b p" id="wn">+ Nouvelle liste</button></div>${lists.length?lists.map(l=>{const ids=Object.keys(l.cards),tot=ids.reduce((a,k)=>a+((price[k]&&price[k].p)||0),0);
-    return `<div class="box wl" data-l="${esc(l.id)}"><div class="wth">${ids.filter(k=>l.cards[k].img).slice(0,4).map(k=>`<img src="${esc(l.cards[k].img)}" alt="">`).join("")}</div><div class="i"><b>${esc(l.name)}</b><br><span class="mu">${ids.length} carte${ids.length>1?"s":""} · ${eur(tot)}</span></div><span class="mu">›</span></div>`}).join(""):`<p class="mu">Aucune liste pour l’instant. Touche le ♡ sur une carte du catalogue pour l’ajouter à une liste de souhaits.</p>`}`;
+  $("#app").innerHTML=`<div class="wh"><h2 style="margin:6px 0;font-size:24px">Wishlist</h2><button class="b p" id="wn">+ Nouvelle liste</button></div>${lists.length?lists.map(l=>{const ids=Object.keys(l.cards),tot=ids.reduce((a,k)=>a+((price[k]&&price[k].p)||0),0);
+    return `<div class="box wl" data-l="${esc(l.id)}"><div class="wth">${ids.filter(k=>l.cards[k].img).slice(0,4).map(k=>`<img src="${esc(l.cards[k].img)}" alt="">`).join("")}</div><div class="i"><b>${esc(l.name)}</b><br><span class="mu">${ids.length} carte${ids.length>1?"s":""} · ${eur(tot)}</span></div><span class="mu">›</span></div>`}).join(""):`<p class="mu">Aucune liste pour l’instant. Touche le ♡ sur une carte du catalogue pour l’ajouter à une wishlist.</p>`}`;
   $("#wn").onclick=()=>{const nm=prompt("Nom de la nouvelle liste :","Ma liste");if(!nm||!nm.trim())return;wish.lists.push({id:Date.now().toString(36),name:nm.trim(),cards:{}});saveW();render()};
   document.querySelectorAll(".wl").forEach(e=>e.onclick=()=>navTo(()=>{wopen=e.dataset.l}))}
 function renderWL(l){
   const ids=Object.keys(l.cards),tot=ids.reduce((a,k)=>a+((price[k]&&price[k].p)||0),0);
-  $("#app").innerHTML=`<button class="b" id="bk">← Souhaits</button><h2 style="margin:14px 0 2px;font-size:22px">${esc(l.name)}</h2><p class="mu" style="margin:0 0 6px">${ids.length} carte${ids.length>1?"s":""} · valeur estimée ${eur(tot)} (tendance Cardmarket)</p><div class="tb"><button class="b" id="wr">Renommer</button><button class="b" id="wd">Supprimer la liste</button></div><div class="grid">${ids.map(k=>{const c=l.cards[k];
+  $("#app").innerHTML=`<button class="b" id="bk">← Wishlist</button><h2 style="margin:14px 0 2px;font-size:22px">${esc(l.name)}</h2><p class="mu" style="margin:0 0 6px">${ids.length} carte${ids.length>1?"s":""} · valeur estimée ${eur(tot)} (tendance Cardmarket)</p><div class="tb"><button class="b" id="wr">Renommer</button><button class="b" id="wd">Supprimer la liste</button></div><div class="grid">${ids.map(k=>{const c=l.cards[k];
     return `<div class="t" data-id="${esc(k)}"><img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div class="nm">${esc(c.name)}</div><div class="mu" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.set)}</div><div class="pp">${eur(price[k]&&price[k].p)}</div><div class="qb"><button data-wh="${esc(k)}" title="Je l’ai">✓</button><button data-wx="${esc(k)}" title="Retirer">✕</button></div></div>`}).join("")||`<p class="mu">Cette liste est vide.</p>`}</div>`;
   $("#bk").onclick=()=>back(()=>{wopen=null});
   $("#wr").onclick=()=>{const nm=prompt("Nouveau nom :",l.name);if(!nm||!nm.trim())return;l.name=nm.trim();saveW();render()};
@@ -309,16 +319,41 @@ function renderWL(l){
   document.querySelectorAll("[data-wx]").forEach(b=>b.onclick=()=>{delete l.cards[b.dataset.wx];saveW();render()});
   document.querySelectorAll("[data-wh]").forEach(b=>b.onclick=()=>{const k=b.dataset.wh,c=l.cards[k],sid=k.slice(0,k.lastIndexOf("-")),was=isDone(sid);
     own[k]=own[k]||{q:0,name:c.name,set:c.set,sid,n:c.n,img:c.img};own[k].q++;save();delete l.cards[k];saveW();bump(k,1);if(!was&&isDone(sid))celebrate(sid);render()});
-  renderWL.t=renderWL.t||{};const need=ids.filter(k=>!price[k]);if(need.length&&!renderWL.t[l.id]&&!busy){renderWL.t[l.id]=1;fetchPrices(need)}}
+  renderWL.t=renderWL.t||{};const need=ids.filter(k=>!price[k]);if(need.length&&!renderWL.t[l.id]&&!busy){renderWL.t[l.id]=1;fetchPrices(need,false,true)}}
+const cdet={},cap=t=>String(t||"").replace(/(^|[\s'’-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const cmUrl=(id,c)=>{const e=price[id];return e&&e.cm?"https://www.cardmarket.com/fr/Pokemon/Products?idProduct="+e.cm+"&language=2":"https://www.cardmarket.com/fr/Pokemon/Products/Singles?searchString="+encodeURIComponent(c.name+" "+c.n)};
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-info]");if(!t||e.target.closest("button,a,.pp,.phb"))return;openInfo(t.dataset.id)});
+async function openInfo(id){
+  const c=own[id];if(!c||$("#isheet"))return;
+  const lo=custom["img:"+id]||c.img||"",hi=custom["img:"+id]?lo:lo.replace(/\/low\.webp$/,"/high.webp");
+  const o=document.createElement("div");o.id="isheet";
+  o.innerHTML=`<div class="ws-b"></div><div class="is"><button class="mx is-x" id="isx" aria-label="Fermer">✕</button><div class="is-img">${lo?`<img class="zm" src="${esc(hi)}" data-lo="${esc(lo)}" alt="${esc(c.name)}">`:`<div class="ph">${esc(c.name)}</div>`}</div><h3>${esc(c.name)}</h3><div class="ig" id="ig"></div><a class="b p big" id="isa" target="_blank" rel="noopener">Voir sur Cardmarket (FR)</a></div>`;
+  document.body.append(o);document.body.style.overflow="hidden";
+  const close=()=>{o.remove();document.body.style.overflow=""};
+  $("#isx").onclick=close;o.querySelector(".ws-b").onclick=close;
+  const row=(k,v)=>v?`<div class="ir"><span>${k}</span><b>${v}</b></div>`:"";
+  const fill=d=>{
+    const m=d&&d.pricing&&d.pricing.cardmarket,off=d&&d.set&&d.set.cardCount&&d.set.cardCount.official,r=rar[id]||(d&&d.rarity);
+    $("#ig").innerHTML=row("Série",esc(d&&d.set?d.set.name:c.set))+row("Numéro","n° "+esc(d?d.localId:c.n)+(off?" / "+off:""))+row("Rareté",r?esc(labR(r)):"")
+      +row("Illustrateur",d&&d.illustrator?esc(cap(d.illustrator)):"")+row("Prix",eur(eff(id))+(c.pm!=null?" (perso)":" · tendance"))
+      +(m&&m.low!=null?row("Prix le plus bas",eur(m.low)):"")+(m&&m.avg30!=null?row("Moyenne 30 jours",eur(m.avg30)):"")+row("Quantité","×"+c.q);
+    $("#isa").href=cmUrl(id,c)};
+  fill(cdet[id]||null);
+  if(!cdet[id]){try{const d=await api("/cards/"+id);cdet[id]=d;
+    const vd=(d.variants_detailed||[]).find(v=>v.thirdParty&&v.thirdParty.cardmarket);
+    if(vd){if(price[id])price[id].cm=vd.thirdParty.cardmarket;else price[id]={p:null,t:0,cm:vd.thirdParty.cardmarket};sv("price",price)}
+    if(!rar[id]&&d.rarity){rar[id]=d.rarity;sv("rar",rar)}
+    if($("#ig"))fill(d)}catch(e){}}
+}
 function renderP(){
   const pv=eff,rs=[...new Set(Object.keys(own).map(id=>rar[id]).filter(Boolean))].sort();
   if(!rs.includes(pRar))pRar="all";
-  $("#app").innerHTML=`<input id="sq" placeholder="Rechercher une carte ou un set…" style="margin-bottom:4px"><div class="tb"><select id="ps"><option value="hi">Prix ↓</option><option value="lo">Prix ↑</option><option value="new">Ajoutées récemment</option><option value="az">Nom A → Z</option><option value="rh">Rareté ↓ (plus haute d’abord)</option><option value="rl">Rareté ↑ (plus basse d’abord)</option></select><select id="pr2"><option value="all">Toutes raretés</option>${rs.map(r=>`<option value="${esc(r)}">${esc(labR(r))}</option>`).join("")}</select></div><p class="mu">Prix : tendance Cardmarket, toutes langues confondues. Touche un prix pour saisir le prix exact de ta carte FR (✎). Le lien ↗ ouvre la carte sur Cardmarket.</p><div class="grid" id="pg"></div>`;
+  $("#app").innerHTML=`<input id="sq" placeholder="Rechercher une carte ou un set…" style="margin-bottom:4px"><div class="tb"><select id="ps"><option value="hi">Prix ↓</option><option value="lo">Prix ↑</option><option value="new">Ajoutées récemment</option><option value="az">Nom A → Z</option><option value="rh">Rareté ↓ (plus haute d’abord)</option><option value="rl">Rareté ↑ (plus basse d’abord)</option></select><select id="pr2"><option value="all">Toutes raretés</option>${rs.map(r=>`<option value="${esc(r)}">${esc(labR(r))}</option>`).join("")}</select></div><p class="mu">Prix : tendance Cardmarket, toutes langues confondues. Touche un prix pour saisir le prix exact de ta carte FR (✎). Le lien ↗ ouvre la fiche de la carte sur Cardmarket, filtrée sur le français. Touche une carte pour voir sa fiche.</p><div class="grid" id="pg"></div>`;
   $("#ps").value=pSort;$("#pr2").value=pRar;
   const draw=()=>{const q=$("#sq").value.toLowerCase();
     let f=Object.entries(own).filter(([id,c])=>(c.name+" "+c.set).toLowerCase().includes(q)&&(pRar==="all"||rar[id]===pRar));
     f=pSort==="rh"?f.sort((a,b)=>rank(rar[b[0]])-rank(rar[a[0]])||pv(b[0])-pv(a[0])):pSort==="rl"?f.sort((a,b)=>rank(rar[a[0]])-rank(rar[b[0]])||pv(a[0])-pv(b[0])):pSort==="hi"?f.sort((a,b)=>pv(b[0])-pv(a[0])):pSort==="lo"?f.sort((a,b)=>pv(a[0])-pv(b[0])):pSort==="az"?f.sort((a,b)=>a[1].name.localeCompare(b[1].name,"fr")):f.reverse();
-    $("#pg").innerHTML=f.map(([id,c])=>`<div class="t" data-id="${esc(id)}"><span class="q">×${c.q}</span><img loading="lazy" src="${esc(c.img)}" alt="${esc(c.name)}"><div class="nm">${esc(c.name)}</div><div class="pp" data-e="${esc(id)}">${eur(pv(id)*c.q)}${c.pm!=null?" ✎":""}</div><div class="qb"><button data-m="${esc(id)}">−</button><button data-p="${esc(id)}">+</button><a href="https://www.cardmarket.com/fr/Pokemon/Products/Search?searchString=${encodeURIComponent(c.name+" "+c.n)}" target="_blank" rel="noopener" title="Voir sur Cardmarket">↗</a></div></div>`).join("")||`<p class="mu">Aucune carte ici pour l’instant.</p>`;
+    $("#pg").innerHTML=f.map(([id,c])=>`<div class="t" data-info="1" data-id="${esc(id)}"><span class="q">×${c.q}</span><img loading="lazy" src="${esc(c.img)}" alt="${esc(c.name)}"><div class="nm">${esc(c.name)}</div><div class="pp" data-e="${esc(id)}">${eur(pv(id)*c.q)}${c.pm!=null?" ✎":""}</div><div class="qb"><button data-m="${esc(id)}">−</button><button data-p="${esc(id)}">+</button><a href="${esc(cmUrl(id,c))}" target="_blank" rel="noopener" title="Voir sur Cardmarket">↗</a></div></div>`).join("")||`<p class="mu">Aucune carte ici pour l’instant.</p>`;
     document.querySelectorAll("[data-p]").forEach(e=>e.onclick=()=>{const k=e.dataset.p;own[k].q++;save();bump(k,1);draw()});
     document.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>{const k=e.dataset.m;if(--own[k].q<1)delete own[k];save();bump(k,-1);draw()});
     document.querySelectorAll("[data-e]").forEach(e=>e.onclick=()=>{const k=e.dataset.e,c=own[k],a=c.pm!=null?c.pm:(price[k]&&price[k].p);
@@ -327,6 +362,8 @@ function renderP(){
       if(v.trim()==="")delete c.pm;else if(isFinite(x)&&x>=0)c.pm=x;else return;
       save();updTot();draw()})};
   $("#sq").oninput=draw;$("#ps").onchange=e=>{pSort=e.target.value;draw()};$("#pr2").onchange=e=>{pRar=e.target.value;draw()};draw();
+  const miss=Object.keys(own).filter(k=>!price[k]||price[k].cm===undefined);
+  if(miss.length&&!renderP.cm&&!busy){renderP.cm=1;fetchPrices(miss,false,true)}
 }
 const TAG={illustrationrare:"AR",illustrationspecialerare:"SAR",specialillustrationrare:"SAR",doublerare:"RR",ultrarare:"UR",hyperrare:"HR",raresecrete:"SR"};
 const dcmp=(a,b,dir)=>{const A=rd[a.id],B=rd[b.id],ka=A&&A!=="?",kb=B&&B!=="?";if(!ka&&!kb)return 0;if(!ka)return 1;if(!kb)return -1;return(A<B?-1:A>B?1:0)*dir};
@@ -419,7 +456,7 @@ async function renderSet(){
     <select id="rf"><option value="all">Toutes raretés</option>${Object.keys(rs).sort().map(r=>`<option value="${esc(r)}">${esc(lab(r))} · ${rs[r]}</option>`).join("")}</select>
     <select id="sc"><option value="num">Tri : numéro</option><option value="hi">Tri : prix ↓</option><option value="lo">Tri : prix ↑</option><option value="rh">Tri : rareté ↓ (plus haute d’abord)</option><option value="rl">Tri : rareté ↑ (plus basse d’abord)</option></select>
     <button class="b p" id="pr">Actualiser prix &amp; raretés</button></div></div>
-    <div class="grid">${list.map(c=>`<div class="t ${own[c.id]?"":"no"}" data-id="${esc(c.id)}">${own[c.id]?`<span class="q">${own[c.id].q}</span><button class="m" data-m="${esc(c.id)}">−</button>`:""}<img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div>${esc(c.n)} ${esc(c.name)}</div><div class="mu wr"><span>${esc(TAG[norm(rar[c.id]||"")]||"")} ${eur(price[c.id]&&price[c.id].p)}</span><button class="hb${inWish(c.id)?" on":""}" data-w="${esc(c.id)}" aria-label="Liste de souhaits">${inWish(c.id)?"♥":"♡"}</button></div></div>`).join("")}</div>`;
+    <div class="grid">${list.map(c=>`<div class="t ${own[c.id]?"":"no"}" data-id="${esc(c.id)}">${own[c.id]?`<span class="q">${own[c.id].q}</span><button class="m" data-m="${esc(c.id)}">−</button>`:""}<img loading="lazy" ${c.img?`src="${esc(c.img)}"`:""} alt="${esc(c.name)}"><div>${esc(c.n)} ${esc(c.name)}</div><div class="mu wr"><span>${esc(TAG[norm(rar[c.id]||"")]||"")} ${eur(price[c.id]&&price[c.id].p)}</span><button class="hb${inWish(c.id)?" on":""}" data-w="${esc(c.id)}" aria-label="Wishlist">${inWish(c.id)?"♥":"♡"}</button></div></div>`).join("")}</div>`;
     $("#ft").value=filt;$("#rf").value=rf;$("#sc").value=sc;
     $("#ft").onchange=e=>{filt=e.target.value;draw()};$("#rf").onchange=e=>{rf=e.target.value;draw()};$("#sc").onchange=e=>{sc=e.target.value;draw()};
     $("#bk").onclick=()=>back(()=>{cur=null});
@@ -430,7 +467,7 @@ async function renderSet(){
   draw();
   const need=d.cards.map(c=>c.id).filter(i=>!rar[i]||!price[i]||Date.now()-price[i].t>=DAY);
   renderSet.t=renderSet.t||{};
-  if(need.length&&!renderSet.t[id]&&!busy){renderSet.t[id]=1;fetchPrices(need)}
+  if(need.length&&!renderSet.t[id]&&!busy){renderSet.t[id]=1;fetchPrices(need,false,true)}
 }
 
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
@@ -564,7 +601,7 @@ $("#bg").onclick=openMenu;
 function openMenu(){
   if($("#menu"))return;
   const ic=v=>{const b=document.querySelector('nav button[data-v="'+v+'"] svg');return b?b.outerHTML:""};
-  const items=[["d","Accueil"],["p","Portfolio"],["a","Scanner"],["s","Catalogue"],["w","Souhaits"]].map(([v,l])=>`<button class="mi${view===v?" on":""}" data-m="${v}">${ic(v)}<span>${l}</span></button>`).join("")
+  const items=[["d","Accueil"],["p","Portfolio"],["a","Scanner"],["s","Catalogue"],["w","Wishlist"]].map(([v,l])=>`<button class="mi${view===v?" on":""}" data-m="${v}">${ic(v)}<span>${l}</span></button>`).join("")
     +`<button class="mi sep${view==="m"?" on":""}" data-m="m"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Mes données</span></button>`;
   const o=document.createElement("div");o.id="menu";
   o.innerHTML=`<div class="mb"></div><aside class="md"><div class="mh"><b>Menu</b><button class="mx" id="mx" aria-label="Fermer">✕</button></div>${items}</aside>`;
@@ -601,6 +638,7 @@ async function enApi(kind,id){
     st[id]=u;sv(k,st);return u}catch(e){return null}
 }
 async function imgErr(el){
+  if(el.classList.contains("zm")){if(!el.dataset.f&&el.dataset.lo&&el.getAttribute("src")!==el.dataset.lo){el.dataset.f=1;el.src=el.dataset.lo}return}
   if(el.id==="sp"||el.closest("nav,h1"))return;
   const n=+el.dataset.s||0;el.dataset.s=n+1;
   const src=el.getAttribute("src")||"",tc=/^https:\/\/assets\.tcgdex\.net\//.test(src),host=el.closest("[data-id]");
@@ -614,7 +652,7 @@ async function imgErr(el){
   const lb=src.replace(/\.(webp|png)$/,""),sh=el.closest(".set,.pr");
   if(n===0&&tc&&lb.includes("/fr/")){el.src=lb.replace("/fr/","/en/")+".webp";return}
   if(n<=1&&sh&&sh.dataset.id){el.dataset.s=2;const u=await enApi("sets",sh.dataset.id);if(u&&u!=="-"&&u!==src){el.src=u;return}}
-  const st=el.closest(".set");
+  const st=el.closest(".set,.pr");
   if(st){const b=st.querySelector("b"),d=document.createElement("div");d.className="lph";d.textContent=ini(b?b.textContent:"");el.replaceWith(d)}else el.remove()
 }
 document.addEventListener("error",e=>{if(e.target&&e.target.tagName==="IMG")imgErr(e.target)},true);
@@ -686,6 +724,7 @@ idb().then(d=>{const q=d.transaction("kv").objectStore("kv").openCursor();q.onsu
 history.scrollRestoration="manual";
 addEventListener("popstate",e=>{
   const mn=$("#menu");if(mn)mn.remove();
+  const is=$("#isheet");if(is){is.remove();document.body.style.overflow=""}
   if($("#scanov")){killScan();navI=(e.state&&e.state.i)||0;return}
   const st=e.state;if(!st||st.view==null)return;
   applyNav(st);render();restoreScroll(st.scroll||0)});
